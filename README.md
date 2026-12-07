@@ -74,8 +74,8 @@ npm run start
    - Tweak sparkle count, opacity, base size, variance, and speed.
 
 3. **UI visibility**:
-   - Each panel has a `Hide` button and a matching `Show ...` button.
-   - There is no global fullscreen/hide-all hotkey in the new version right now.
+   - Each panel has a `Hide (H)` button and a matching `Show ...` button.
+   - Press `H` to toggle visibility of the entire UI for fullscreen mode.
 
 ## Technical Details (subject to change anytime)
 

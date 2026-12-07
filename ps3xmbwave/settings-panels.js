@@ -37,6 +37,21 @@
     return root;
   }
 
+  if (!window.__ps3xmbUiToggleBound) {
+    window.__ps3xmbUiToggleBound = true;
+    document.addEventListener('keydown', function (event) {
+      if (event.repeat || event.ctrlKey || event.altKey || event.metaKey) return;
+      if (event.key !== 'h' && event.key !== 'H') return;
+
+      const activeEl = document.activeElement;
+      const tagName = activeEl && activeEl.tagName;
+      if (tagName === 'INPUT' || tagName === 'SELECT' || tagName === 'TEXTAREA') return;
+
+      const root = getUiLayerRoot();
+      root.style.display = root.style.display === 'none' ? '' : 'none';
+    });
+  }
+
   window.createSettingsPanel = function createSettingsPanel(options) {
     const id = options && options.id;
     const title = options && options.title;
@@ -65,7 +80,8 @@
     const hideBtn = document.createElement('button');
     hideBtn.className = 'settings-btn';
     hideBtn.type = 'button';
-    hideBtn.textContent = 'Hide';
+    hideBtn.textContent = 'Hide (H)';
+    hideBtn.title = 'Hide panel (Press H to toggle all UI)';
 
     const list = document.createElement('div');
     list.className = 'settings-panel-list';
